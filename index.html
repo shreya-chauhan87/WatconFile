@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noble Nautica - Engineering the Future of Aquatic Infrastructure</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-blue: #0a2463;
+            --secondary-blue: #3e78b2;
+            --accent-teal: #4bb3fd;
+            --light-blue: #daf5ff;
+            --dark-blue: #051e42;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --text-dark: #333333;
+        }
+
+        body {
+            background-color: var(--light-gray);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: var(--white);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .logo i {
+            color: var(--accent-teal);
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s, transform 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-teal);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-teal);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(rgba(10, 36, 99, 0.85), rgba(10, 36, 99, 0.9)), url('https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 8rem 2rem;
+            text-align: center;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            animation: zoomIn 1.2s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.6;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-teal);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid var(--accent-teal);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(75, 179, 253, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(75, 179, 253, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(75, 179, 253, 0); }
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            transform: translateY(-5px);
+        }
+
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: center;
+            background-color: var(--white);
+            padding: 4rem 2rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0 3rem;
+            margin: 1rem 0;
+            border-right: 1px solid #eee;
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-text {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        /* Product Categories */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin: 4rem 0 2rem;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-teal);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 0 2rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            width: 280px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s;
+            cursor: pointer;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .category-card:nth-child(2) { animation-delay: 0.2s; }
+        .category-card:nth-child(3) { animation-delay: 0.4s; }
+        .category-card:nth-child(4) { animation-delay: 0.6s; }
+        .category-card:nth-child(5) { animation-delay: 0.8s; }
+
+        .category-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-icon {
+            font-size: 3.5rem;
+            color: var(--accent-teal);
+            margin-bottom: 1.5rem;
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 5rem 2rem;
+            text-align: center;
+            margin: 4rem 0;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .newsletter p {
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex-grow: 1;
+            padding: 1.2rem 1.5rem;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .newsletter-button {
+            background-color: var(--accent-teal);
+            color: var(--white);
+            border: none;
+            border-radius: 0 50px 50px 0;
+            padding: 0 2.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .newsletter-button:hover {
+            background-color: #3aa0e0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 2rem;
+            padding-right: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-teal);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-teal);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 2rem;
+            color: #aaa;
+        }
+
+        /* Product Detail Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s, visibility 0.4s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .product-modal {
+            background-color: var(--white);
+            border-radius: 15px;
+            width: 90%;
+            max-width: 1000px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2.5rem;
+            position: relative;
+            transform: scale(0.8);
+            transition: transform 0.4s;
+        }
+
+        .modal-overlay.active .product-modal {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-dark);
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--accent-teal);
+        }
+
+        .modal-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .modal-image {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-details h2 {
+            color: var(--primary-blue);
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-details p {
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .features-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .features-table th, .features-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .features-table th {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .features-table tr:hover {
+            background-color: #f5f9ff;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .modal-button {
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .download-btn {
+            background-color: var(--accent-teal);
+            color: var(--white);
+        }
+
+        .download-btn:hover {
+            background-color: #3aa0e0;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(75, 179, 253, 0.3);
+        }
+
+        .close-btn {
+            background-color: #f0f0f0;
+            color: var(--text-dark);
+        }
+
+        .close-btn:hover {
+            background-color: #ddd;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .modal-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-blue);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: clip-path 0.4s;
+            }
+            
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+            
+            .nav-links li {
+                margin: 1rem 0;
+            }
+            
+            .hero {
+                padding: 6rem 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .newsletter-input {
+                border-radius: 50px;
+                margin-bottom: 1rem;
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .newsletter-button {
+                border-radius: 50px;
+                padding: 1rem 2.5rem;
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .stat-item {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+                padding: 1.5rem 0;
+                width: 100%;
+            }
+            
+            .stat-item:last-child {
+                border-bottom: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-water"></i> Noble Nautica
+            </div>
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#catalogue" class="cta-button" style="padding: 0.7rem 1.5rem;">Explore Catalogue</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Engineering the Future of Aquatic Infrastructure</h1>
+        <p>From Olympic-sized pools to wellness retreats, Noble Nautica delivers precision-engineered systems and exclusive products, defined by a legacy of craftsmanship and trusted by professionals across the globe.</p>
+        <a href="#products" class="cta-button">Explore Our Products</a>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-item">
+            <span class="stat-number">12,000+</span>
+            <span class="stat-text">Installed Sites</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">80+</span>
+            <span class="stat-text">Exporting Countries</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">100+</span>
+            <span class="stat-text">Worldwide Distributors</span>
+        </div>
+    </section>
+
+    <!-- Product Categories -->
+    <section id="products">
+        <h2 class="section-title">Our Product Categories</h2>
+        <div class="categories">
+            <!-- Filtration -->
+            <div class="category-card" data-product="filtration">
+                <div class="category-icon">
+                    <i class="fas fa-filter"></i>
+                </div>
+                <h3>Filtration</h3>
+                <p>Advanced filtration systems for crystal clear water</p>
+            </div>
+            
+            <!-- Pumps -->
+            <div class="category-card" data-product="pumps">
+                <div class="category-icon">
+                    <i class="fas fa-tint"></i>
+                </div>
+                <h3>Pumps</h3>
+                <p>Energy-efficient and high-performance pumps</p>
+            </div>
+            
+            <!-- Air Blowers -->
+            <div class="category-card" data-product="blowers">
+                <div class="category-icon">
+                    <i class="fas fa-wind"></i>
+                </div>
+                <h3>Air Blowers</h3>
+                <p>Powerful air moving solutions for all pool types</p>
+            </div>
+            
+            <!-- Cleaning Equipment -->
+            <div class="category-card" data-product="cleaning">
+                <div class="category-icon">
+                    <i class="fas fa-broom"></i>
+                </div>
+                <h3>Pool Cleaning</h3>
+                <p>Manual and automatic cleaning solutions</p>
+            </div>
+            
+            <!-- Robotic Cleaners -->
+            <div class="category-card" data-product="robotic">
+                <div class="category-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>Robotic Cleaners</h3>
+                <p>Smart, automated cleaning technology</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter" id="subscribe">
+        <h2>Subscribe To Our Newsletter</h2>
+        <p>Be the first to know about new arrivals, exclusive offers, and the latest innovations in pool technology.</p>
+        <form class="newsletter-form" id="newsletterForm">
+            <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+            <button type="submit" class="newsletter-button">Subscribe</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Noble Nautica</h3>
+                <p>Trusted leader in pool equipment and technology solutions. Crafting the future of water spaces with precision and innovation.</p>
+                <p style="margin-top: 1.5rem;"><i class="fas fa-map-marker-alt"></i> Global Headquarters</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#catalogue">Download Catalogue</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone"></i> +1 (800) 123-4567</li>
+                    <li><i class="fas fa-envelope"></i> info@noblenautica.com</li>
+                    <li><i class="fas fa-globe"></i> www.noblenautica.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Noble Nautica. All rights reserved. | Designed for the future of aquatic infrastructure</p>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="product-modal">
+            <div class="close-modal" id="closeModal">&times;</div>
+            <div class="modal-content">
+                <div class="modal-image-container">
+                    <img id="modalImage" src="https://www.reneecosmetics.in/cdn/shop/files/renee-bollywood-madness-combo-renee-cosmetics-1.jpg?v=1742483190" alt="Product Image" class="modal-image">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modalTitle">NN-FC-TM Series Filtration Combo</h2>
+                    <p id="modalDescription">Designed for easy setup of domestic pools, the NN-FC-TM SERIES Filtration Combo offers the ideal solution for home users seeking user-friendly operation and excellent filtration performance.</p>
+                    
+                    <h3>Features & Benefits</h3>
+                    <table class="features-table">
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Benefit</th>
+                            </tr>
+                        </thead>
+                        <tbody id="featuresTable">
+                            <!-- Features will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                    
+                    <div class="modal-actions">
+                        <button class="modal-button download-btn" id="downloadBtn">
+                            <i class="fas fa-download"></i> Download Specifications
+                        </button>
+                        <button class="modal-button close-btn" id="modalCloseBtn">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Navigation Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileToggle.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Product Data
+        const products = {
+            filtration: {
+                title: "NN-FC-TM Series Filtration Combo",
+                description: "Designed for easy setup of domestic pools, the NN-FC-TM SERIES Filtration Combo offers the ideal solution for home users seeking user-friendly operation and excellent filtration performance.",
+                image: "https://media.istockphoto.com/id/856596438/photo/separating-by-filtration-the-component-substances-from-liquid-mixture-in-lab.jpg?s=612x612&w=0&k=20&c=M_2ONhy5W7FklKk1lmaXZm7A7G2duD8rDgPIPOE0OrI=",
+                features: [
+                    ["Modular Design", "Easy installation and maintenance"],
+                    ["High-Capacity Filter", "Superior water clarity and purity"],
+                    ["Energy Efficient", "Reduces operational costs by up to 40%"],
+                    ["Quiet Operation", "Minimal noise for residential areas"],
+                    ["Self-Cleaning", "Automatic backwash system"]
+                ]
+            },
+            pumps: {
+                title: "NN-VSP-PP Variable Speed Pumps",
+                description: "NN-VSP-PP variable-speed pumps continuously adjust their water flow to match real-time system demand. This intelligent modulation not only optimizes energy use but also enhances the overall efficiency of plant operations.",
+                image: "https://cdnnew.toolsvilla.com/products-htp50electricset3hp9705/1738320486875/1738320865370-watmrkA.webp/xm",
+                features: [
+                    ["Variable Speed", "Adjusts flow based on real-time demand"],
+                    ["Energy Optimization", "Saves up to 80% energy compared to traditional pumps"],
+                    ["Smart Control", "Wi-Fi enabled for remote monitoring"],
+                    ["Durable Construction", "Corrosion-resistant materials"],
+                    ["Low Maintenance", "Self-diagnostic system alerts for issues"]
+                ]
+            },
+            blowers: {
+                title: "Radial Flow Gas Pump (Ring Blower)",
+                description: "The Radial Flow Gas Pump is a high-performance air-moving solution, also known as a ring blower, designed to deliver consistent high-pressure airflow for demanding industrial applications.",
+                image: "https://airprofan.com/nitropack_static/NQjgvRTTwzVKSxmHokRgnQfkjMZgDIhN/assets/images/optimized/rev-59c25d1/airprofan.com/wp-content/uploads/high-pressure-blower-scaled.jpg",
+                features: [
+                    ["High-Pressure Airflow", "Consistent performance for industrial applications"],
+                    ["Robust Construction", "Built to withstand harsh environments"],
+                    ["Energy Efficient", "Optimized design reduces power consumption"],
+                    ["Low Vibration", "Smooth operation with minimal noise"],
+                    ["Easy Maintenance", "Accessible components for quick servicing"]
+                ]
+            },
+            cleaning: {
+                title: "Professional Pool Cleaning Equipment",
+                description: "Our comprehensive range of pool cleaning equipment includes manual and automatic solutions for all pool types, ensuring pristine water quality with minimal effort.",
+                image: "https://contentgrid.homedepot-static.com/hdus/en_US/DTCCOMNEW/Articles/swimming-pool-maintenance-step-4-A.jpg",
+                features: [
+                    ["Multi-Surface Brushes", "Effective on all pool surfaces"],
+                    ["Telescopic Poles", "Adjustable length for all pool sizes"],
+                    ["Automatic Skimmers", "Continuous surface cleaning"],
+                    ["Vacuum Systems", "Powerful debris removal"],
+                    ["Chemical Feeders", "Automated water treatment"]
+                ]
+            },
+            robotic: {
+                title: "AI-Powered Robotic Pool Cleaners",
+                description: "Our advanced robotic pool cleaners use artificial intelligence to map and clean pools efficiently, providing hands-free maintenance with exceptional results.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1mC-LzYJp2Js1vSXyFi8CsJRTPlWzONxBOg&s",
+                features: [
+                    ["AI Navigation", "Smart mapping for complete coverage"],
+                    ["App Control", "Schedule and monitor cleaning via smartphone"],
+                    ["Energy Efficient", "Low power consumption"],
+                    ["Self-Charging", "Returns to dock when battery is low"],
+                    ["Ultra-Fine Filtration", "Captures particles as small as 2 microns"]
+                ]
+            }
+        };
+        
+        // Product Modal Functionality
+        const productModal = document.getElementById('productModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalImage = document.getElementById('modalImage');
+        const featuresTable = document.getElementById('featuresTable');
+        const downloadBtn = document.getElementById('downloadBtn');
+        
+        // Open modal when clicking on a product card
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const productId = card.getAttribute('data-product');
+                const product = products[productId];
+                
+                modalTitle.textContent = product.title;
+                modalDescription.textContent = product.description;
+                modalImage.src = product.image;
+                
+                // Clear existing features
+                featuresTable.innerHTML = '';
+                
+                // Add features to table
+                product.features.forEach(feature => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${feature[0]}</td>
+                        <td>${feature[1]}</td>
+                    `;
+                    featuresTable.appendChild(row);
+                });
+                
+                // Set download button functionality
+                downloadBtn.onclick = () => {
+                    alert(`Downloading specifications for ${product.title}`);
+                    // In a real implementation, this would trigger a file download
+                };
+                
+                // Show modal
+                productModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // Close modal functionality
+        const closeModalFunc = () => {
+            productModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        };
+        
+        closeModal.addEventListener('click', closeModalFunc);
+        modalCloseBtn.addEventListener('click', closeModalFunc);
+        
+        // Close modal when clicking outside the modal content
+        productModal.addEventListener('click', (e) => {
+            if (e.target === productModal) {
+                closeModalFunc();
+            }
+        });
+        
+        // Newsletter Form Submission
+        const newsletterForm = document.getElementById('newsletterForm');
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = newsletterForm.querySelector('input[type="email"]').value;
+            alert(`Thank you for subscribing with email: ${email}\nYou will now receive our latest updates and offers.`);
+            newsletterForm.reset();
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
